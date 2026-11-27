@@ -1,0 +1,17 @@
+.env
+.env.local
+**/bin/
+**/obj/
+**/node_modules/
+**/.next/
+**/dist/
+**/.wrangler/
+**/*.user
+**/*.suo
+.vs/
+.idea/
+coverage/
+TestResults/
+Backups/
+*.log
+*.tsbuildinfo

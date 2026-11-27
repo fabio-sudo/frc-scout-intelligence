@@ -1,0 +1,53 @@
+name: frc-scout-intelligence
+
+services:
+  cosmos:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest
+    command: ["--protocol", "https"]
+    ports:
+      - "8081:8081"
+      - "8080:8080"
+      - "1234:1234"
+    volumes:
+      - cosmos-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/ready || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+      start_period: 15s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: src/backend/FrcScout.Api/Dockerfile
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      COSMOS_ENDPOINT: https://cosmos:8081
+      COSMOS_EMULATOR: "true"
+    ports:
+      - "${API_PORT:-8088}:8080"
+    depends_on:
+      cosmos:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: src/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8088/api}
+    environment:
+      PORT: 5173
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  cosmos-data:

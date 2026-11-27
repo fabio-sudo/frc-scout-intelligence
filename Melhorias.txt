@@ -1,0 +1,27 @@
+Categoria	O que registrar	Importância
+🤖 Locomoção	Swerve/Tank, velocidade, agilidade	⭐⭐⭐
+🎮 Driver	controle, precisão, consciência de campo	⭐⭐⭐⭐⭐
+🔄 Cycle Time	tempo médio para pegar → pontuar → voltar	⭐⭐⭐⭐⭐
+🎯 Pontuação	quantidade de game pieces convertidas	⭐⭐⭐⭐⭐
+✅ Eficiência	tentativas × sucessos	⭐⭐⭐⭐⭐
+📊 Consistência	mantém desempenho entre partidas?	⭐⭐⭐⭐⭐
+🧠 Autônomo	rotinas disponíveis e taxa de sucesso	⭐⭐⭐⭐⭐
+🛡️ Defesa	capacidade de defender e escapar de defesa	⭐⭐⭐⭐
+🏁 Endgame	consegue executar? quanto tempo leva?	⭐⭐⭐⭐⭐
+⚠️ Penalidades	faltas provocadas	⭐⭐⭐⭐
+🔧 Confiabilidade	quebras, desconexões, travamentos	⭐⭐⭐⭐⭐
+🤝 Cooperação	trabalha bem com outros robôs	⭐⭐⭐⭐
+
+
+Scount padrão para todos os robôs nas partida mesmo pode ser avaliado, pode manter quardado o resultado da ultima partida para verificar se mante ou se melhora.
+
+
+
+Tem que ser simples de lançar para viabilizar a analize.
+Os outros marcadores podem ser criados e cadastrados esses que mencionei acima pode deixar eles já prontos como padrão.
+se houver necessidade são criados itens que serão avaliados por temporada para realizar scount.
+
+
+
+Os gráficos de analise de cada robô não esta aparecendo pode ter uma analise relacionada a partidas do robô quando clicar no robô, analise relacionada ao pit ser for feit scount de pit, analise relacionada ao gertal todos os robôs, analise relacinada a scount individual feito do robô, analise relacionada ao geral.
+
